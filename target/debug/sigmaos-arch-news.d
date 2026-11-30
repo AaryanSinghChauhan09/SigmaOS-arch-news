@@ -1,0 +1,1 @@
+/home/aaryansinghchauhan/sigmaos-work/SigmaOS-arch-news/target/debug/sigmaos-arch-news: /home/aaryansinghchauhan/sigmaos-work/SigmaOS-arch-news/src/lib.rs /home/aaryansinghchauhan/sigmaos-work/SigmaOS-arch-news/src/main.rs

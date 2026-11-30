@@ -1,0 +1,21 @@
+[package]
+name = "sigmaos_arch_news"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "SigmaOS arch-news component - Arch news feed and announcement management"
+
+[lib]
+name = "sigmaos_arch_news"
+path = "src/lib.rs"
+
+[[bin]]
+name = "sigmaos-arch-news"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1"
+chrono = "0.4"
+
+[dev-dependencies]
