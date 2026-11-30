@@ -168,4 +168,101 @@ mod tests {
         assert_eq!(feed2.items.len(), 1);
         std::fs::remove_file(path).ok();
     }
+
+    #[test]
+    fn test_empty_url_rejected() {
+        let mut feed = NewsFeed::new();
+        let item = NewsItem {
+            id: "NEWS-1".to_string(),
+            title: "Test".to_string(),
+            content: "Test news".to_string(),
+            url: "".to_string(),
+            published_at: chrono::Utc::now().to_rfc3339(),
+            author: "test".to_string(),
+        };
+        assert!(feed.add_item(item).is_err());
+    }
+
+    #[test]
+    fn test_remove_item() {
+        let mut feed = NewsFeed::new();
+        let item = NewsItem {
+            id: "NEWS-1".to_string(),
+            title: "Test".to_string(),
+            content: "Test news".to_string(),
+            url: "https://example.com".to_string(),
+            published_at: chrono::Utc::now().to_rfc3339(),
+            author: "test".to_string(),
+        };
+        feed.add_item(item).unwrap();
+        let removed = feed.remove_item("NEWS-1");
+        assert!(removed.is_some());
+        assert_eq!(feed.items.len(), 0);
+    }
+
+    #[test]
+    fn test_get_item() {
+        let mut feed = NewsFeed::new();
+        let item = NewsItem {
+            id: "NEWS-1".to_string(),
+            title: "Test".to_string(),
+            content: "Test news".to_string(),
+            url: "https://example.com".to_string(),
+            published_at: chrono::Utc::now().to_rfc3339(),
+            author: "test".to_string(),
+        };
+        feed.add_item(item).unwrap();
+        let retrieved = feed.get_item("NEWS-1");
+        assert!(retrieved.is_some());
+        assert_eq!(retrieved.unwrap().title, "Test");
+    }
+
+    #[test]
+    fn test_get_nonexistent_item() {
+        let feed = NewsFeed::new();
+        let retrieved = feed.get_item("NONEXISTENT");
+        assert!(retrieved.is_none());
+    }
+
+    #[test]
+    fn test_list_recent() {
+        let mut feed = NewsFeed::new();
+        for i in 0..5 {
+            let item = NewsItem {
+                id: format!("NEWS-{}", i),
+                title: format!("Test {}", i),
+                content: "Test news".to_string(),
+                url: "https://example.com".to_string(),
+                published_at: chrono::Utc::now().to_rfc3339(),
+                author: "test".to_string(),
+            };
+            feed.add_item(item).unwrap();
+        }
+        let recent = feed.list_recent(3);
+        assert_eq!(recent.len(), 3);
+    }
+
+    #[test]
+    fn test_state_path_default() {
+        let path = NewsFeed::state_path();
+        assert!(path.to_string_lossy().contains("sigmaos"));
+        assert!(path.to_string_lossy().contains("arch-news.json"));
+    }
+
+    #[test]
+    fn test_multiple_items() {
+        let mut feed = NewsFeed::new();
+        for i in 0..10 {
+            let item = NewsItem {
+                id: format!("NEWS-{}", i),
+                title: format!("Test {}", i),
+                content: "Test news".to_string(),
+                url: "https://example.com".to_string(),
+                published_at: chrono::Utc::now().to_rfc3339(),
+                author: "test".to_string(),
+            };
+            feed.add_item(item).unwrap();
+        }
+        assert_eq!(feed.items.len(), 10);
+    }
 }
