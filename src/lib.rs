@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! SigmaOS arch-news - Arch news feed and announcement management.
+//! SigmaOS news - SigmaOS news feed and announcement management.
 #![forbid(unsafe_code)]
 
 use serde::{Deserialize, Serialize};
@@ -85,7 +85,7 @@ impl NewsFeed {
                 p.push(".local/state");
                 p
             });
-        base.join("sigmaos/arch-news.json")
+        base.join("sigmaos/news.json")
     }
 
     pub fn save_to(&self, path: &PathBuf) -> Result<(), String> {
@@ -174,7 +174,7 @@ mod tests {
             author: "test".to_string(),
         };
         feed.add_item(item).unwrap();
-        let path = PathBuf::from("/tmp/test-arch-news.json");
+        let path = PathBuf::from("/tmp/test-news.json");
         feed.save_to(&path).unwrap();
         let feed2 = NewsFeed::load_from(&path).unwrap();
         assert_eq!(feed2.items.len(), 1);
@@ -258,7 +258,7 @@ mod tests {
     fn test_state_path_default() {
         let path = NewsFeed::state_path();
         assert!(path.to_string_lossy().contains("sigmaos"));
-        assert!(path.to_string_lossy().contains("arch-news.json"));
+        assert!(path.to_string_lossy().contains("news.json"));
     }
 
     #[test]

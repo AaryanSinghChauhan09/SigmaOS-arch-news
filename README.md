@@ -1,13 +1,13 @@
-# SigmaOS-arch-news
+# SigmaOS-news
 
-SigmaOS arch-news component - Arch news feed and announcement management.
+SigmaOS news component - SigmaOS news feed and announcement management.
 
 ## Features
 
 - News feed management with author tracking
 - Recent news listing with configurable limit
 - News item validation (title, URL required)
-- JSON persistence at `$XDG_STATE_HOME/sigmaos/arch-news.json`
+- JSON persistence at `$XDG_STATE_HOME/sigmaos/news.json`
 
 ## Build & Test
 
@@ -21,12 +21,12 @@ cargo fmt --check
 ## CLI Usage
 
 ```sh
-sigmaos-arch-news add <id> <title> <url> <author> [content]
-sigmaos-arch-news remove <id>
-sigmaos-arch-news list
-sigmaos-arch-news recent [limit]
-sigmaos-arch-news save
-sigmaos-arch-news load
+sigmaos-news add <id> <title> <url> <author> [content]
+sigmaos-news remove <id>
+sigmaos-news list
+sigmaos-news recent [limit]
+sigmaos-news save
+sigmaos-news load
 ```
 
 ## License

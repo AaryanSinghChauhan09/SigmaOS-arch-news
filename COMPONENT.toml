@@ -1,9 +1,9 @@
 [component]
-name = "arch-news"
+name = "news"
 version = "0.1.0"
-description = "SigmaOS arch-news component - Arch news feed and announcement management"
+description = "SigmaOS news component - SigmaOS news feed and announcement management"
 license = "GPL-3.0-or-later"
 category = "System"
-keywords = ["arch", "news", "feed", "announcement", "management"]
-homepage = "https://github.com/AaryanSinghChauhan09/SigmaOS-arch-news"
-repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-arch-news.git"
+keywords = ["sigmaos", "news", "feed", "announcement", "management"]
+homepage = "https://github.com/AaryanSinghChauhan09/SigmaOS-news"
+repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-news.git"

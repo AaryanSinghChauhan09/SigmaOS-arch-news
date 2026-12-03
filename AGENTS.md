@@ -1,4 +1,4 @@
-# AGENTS.md — SigmaOS-arch-news
+# AGENTS.md — SigmaOS-news
 
 Machine-readable rules for AI agents working in this repository.
 
@@ -25,9 +25,9 @@ cargo fmt --check
 ## Current Working & Connection Status
 
 **Status**: Stable and operational
-**Purpose**: Arch news feed and announcement management for system updates
+**Purpose**: SigmaOS news feed and announcement management for system updates
 **Interconnects with**:
-- SigmaOS-arch-update (update notifications)
+- SigmaOS-sigmaos-update (update notifications)
 - SigmaOS-notification-center (desktop notifications)
 - SigmaOS-pacman (package update correlation)
 - SigmaOS-reflector (mirror-related news)
@@ -43,6 +43,6 @@ cargo fmt --check
 ## Inspiration from Open Source Components
 
 Architecture inspired by:
-- Arch Linux News (announcement feed)
+- SigmaOS News (announcement feed)
 - Debian News (news aggregation)
 - Fedora Updates System (release notes)

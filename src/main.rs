@@ -4,22 +4,22 @@ use std::env;
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = env::args().skip(1).collect();
     if args.is_empty() {
-        eprintln!("usage: sigmaos-arch-news <command>");
+        eprintln!("usage: sigmaos-news <command>");
         eprintln!("commands: add remove list recent save load");
         return Ok(());
     }
 
-    let mut feed = sigmaos_arch_news::NewsFeed::new();
+    let mut feed = sigmaos_news::NewsFeed::new();
 
     match args[0].as_str() {
         "add" => {
             if args.len() < 5 {
                 return Err(
-                    "usage: sigmaos-arch-news add <id> <title> <url> <author> [content]".into(),
+                    "usage: sigmaos-news add <id> <title> <url> <author> [content]".into(),
                 );
             }
             let content = if args.len() > 5 { &args[5] } else { "" };
-            let item = sigmaos_arch_news::NewsItem {
+            let item = sigmaos_news::NewsItem {
                 id: args[1].clone(),
                 title: args[2].clone(),
                 content: content.to_string(),
@@ -32,7 +32,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         "remove" => {
             if args.len() != 2 {
-                return Err("usage: sigmaos-arch-news remove <id>".into());
+                return Err("usage: sigmaos-news remove <id>".into());
             }
             feed.remove_item(&args[1]);
             println!("news item '{}' removed", args[1]);
@@ -53,13 +53,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             }
         }
         "save" => {
-            let path = sigmaos_arch_news::NewsFeed::state_path();
+            let path = sigmaos_news::NewsFeed::state_path();
             feed.save_to(&path)?;
             println!("feed saved to {}", path.display());
         }
         "load" => {
-            let path = sigmaos_arch_news::NewsFeed::state_path();
-            feed = sigmaos_arch_news::NewsFeed::load_from(&path)?;
+            let path = sigmaos_news::NewsFeed::state_path();
+            feed = sigmaos_news::NewsFeed::load_from(&path)?;
             println!(
                 "feed loaded from {} ({} items)",
                 path.display(),
